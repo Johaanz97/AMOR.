@@ -1,0 +1,1347 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro Universo | Johan David & Isabela ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+    --pink:#ff9fc9;
+    --pink2:#e66ca5;
+    --purple:#b58bff;
+    --white:#fff5fc;
+    --soft:#e7d5ff;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+    background:#08091d;
+    color:var(--white);
+    font-family:'Quicksand',sans-serif;
+    overflow-x:hidden;
+}
+
+button { font-family:inherit; }
+
+/* UNIVERSO */
+
+#universe {
+    position:fixed;
+    inset:0;
+    z-index:0;
+    overflow:hidden;
+    pointer-events:none;
+    background:
+    radial-gradient(ellipse at 20% 20%,#38204e 0%,transparent 45%),
+    radial-gradient(ellipse at 80% 70%,#251b4e 0%,transparent 50%),
+    linear-gradient(145deg,#090b20,#17102f 60%,#08091d);
+}
+
+.nebula {
+    position:absolute;
+    width:450px;
+    height:450px;
+    border-radius:50%;
+    filter:blur(100px);
+    opacity:.17;
+    animation:nebulaMove 15s infinite alternate ease-in-out;
+}
+
+.n1 {
+    background:#ed67a9;
+    top:-150px;
+    left:-100px;
+}
+
+.n2 {
+    background:#8064f7;
+    right:-180px;
+    bottom:-100px;
+    animation-delay:-5s;
+}
+
+.n3 {
+    background:#5d8bff;
+    left:40%;
+    top:50%;
+    width:250px;
+    height:250px;
+    animation-delay:-9s;
+}
+
+@keyframes nebulaMove {
+    to { transform:translate(100px,70px) scale(1.3); }
+}
+
+#stars {
+    position:absolute;
+    inset:0;
+}
+
+.star {
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    box-shadow:0 0 8px white;
+    animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity:.2; transform:scale(.7); }
+    to { opacity:1; transform:scale(1.7); }
+}
+
+.floating {
+    position:fixed;
+    bottom:-30px;
+    z-index:10;
+    pointer-events:none;
+    animation:floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* INTERFAZ */
+
+#progress {
+    position:fixed;
+    top:0;
+    left:0;
+    height:4px;
+    width:0;
+    background:linear-gradient(90deg,#ff8bc0,#b68aff,#8dc8ff);
+    z-index:100;
+    transition:.5s;
+}
+
+#chapter {
+    position:fixed;
+    top:17px;
+    right:17px;
+    z-index:100;
+    background:#ffffff15;
+    border:1px solid #ffffff25;
+    padding:9px 15px;
+    border-radius:30px;
+    font-size:11px;
+    backdrop-filter:blur(10px);
+    color:#ffd5e9;
+}
+
+#music {
+    position:fixed;
+    top:17px;
+    left:17px;
+    z-index:100;
+    border:1px solid #ffffff30;
+    background:#ffffff15;
+    color:white;
+    padding:10px 14px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:12px;
+    backdrop-filter:blur(10px);
+}
+
+.screen {
+    display:none;
+    min-height:100vh;
+    width:100%;
+    position:relative;
+    z-index:2;
+    padding:85px 20px 50px;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    animation:screenIn .8s ease;
+}
+
+.screen.active { display:flex; }
+
+@keyframes screenIn {
+    from { opacity:0; transform:translateY(20px); }
+    to { opacity:1; transform:translateY(0); }
+}
+
+h1,h2 {
+    font-family:'Playfair Display',serif;
+    font-weight:600;
+    color:#ffb4d5;
+}
+
+h1 {
+    font-size:clamp(65px,11vw,115px);
+    line-height:1.15;
+}
+
+h2 {
+    font-size:clamp(45px,8vw,75px);
+    margin-bottom:20px;
+}
+
+h3 {
+    color:#ffb5d6;
+    margin-bottom:12px;
+}
+
+p {
+    max-width:690px;
+    font-size:16px;
+    line-height:1.95;
+    color:#e8ddf4;
+    margin:9px auto;
+}
+
+.eyebrow {
+    font-size:11px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:#d9b5ff;
+    margin-bottom:20px;
+}
+
+.script {
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-weight:500;
+    color:#ffafd2;
+    font-size:35px;
+}
+
+.btn {
+    background:linear-gradient(120deg,#e96fa8,#a77af2);
+    color:white;
+    border:0;
+    border-radius:40px;
+    padding:15px 28px;
+    margin:10px 5px;
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+    box-shadow:0 8px 25px #c05a9b45;
+    transition:.3s;
+}
+
+.btn:hover {
+    transform:translateY(-4px) scale(1.04);
+    box-shadow:0 12px 35px #d76cae70;
+}
+
+.btn.secondary {
+    background:#ffffff12;
+    border:1px solid #ffffff35;
+    box-shadow:none;
+}
+
+.btn:disabled {
+    opacity:.4;
+    cursor:not-allowed;
+}
+
+.card {
+    width:min(100%,690px);
+    padding:32px;
+    border-radius:25px;
+    border:1px solid #ffffff20;
+    background:linear-gradient(135deg,#ffffff13,#ffffff08);
+    box-shadow:0 15px 45px #0003;
+    backdrop-filter:blur(12px);
+    margin:20px auto;
+}
+
+.heart {
+    font-size:65px;
+    animation:heartbeat 1.5s infinite;
+    margin:20px;
+}
+
+@keyframes heartbeat {
+    50% { transform:scale(1.2); }
+}
+
+.back {
+    margin-top:22px;
+    color:#dcbce9;
+    background:transparent;
+    border:1px solid #ffffff35;
+    padding:10px 20px;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+/* SOBRE: APERTURA CORREGIDA */
+
+.envelope {
+    width:250px;
+    height:170px;
+    background:#d66b9d;
+    margin:105px auto 135px;
+    position:relative;
+    border-radius:8px;
+    cursor:pointer;
+    box-shadow:0 15px 50px #e66ca544;
+    perspective:900px;
+}
+
+.envelope:before {
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    border-left:125px solid transparent;
+    border-right:125px solid transparent;
+    border-top:105px solid #f4a4c8;
+    transform-origin:top center;
+    transition:transform .8s ease;
+    z-index:4;
+}
+
+.envelope:after {
+    content:"❤️";
+    position:absolute;
+    top:68px;
+    left:calc(50% - 20px);
+    font-size:40px;
+    z-index:5;
+    transition:opacity .25s ease;
+}
+
+.envelope.open:before {
+    transform:rotateX(180deg);
+    z-index:1;
+}
+
+.envelope.open:after {
+    opacity:0;
+}
+
+.letter-preview {
+    position:absolute;
+    width:92%;
+    min-height:130px;
+    height:auto;
+    left:4%;
+    top:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:18px 15px;
+    border-radius:5px;
+    background:#fff5fa;
+    color:#a74775;
+    font-family:'Playfair Display',serif;
+    font-size:clamp(19px,4vw,24px);
+    line-height:1.45;
+    overflow-wrap:break-word;
+    box-shadow:0 5px 18px #0002;
+    z-index:2;
+    transition:transform .85s cubic-bezier(.2,.75,.25,1);
+}
+
+.envelope.open .letter-preview {
+    transform:translateY(-145px);
+    z-index:6;
+}
+
+/* CONSTELACIÓN */
+
+.constellation {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:18px;
+    max-width:650px;
+    margin:30px auto;
+}
+
+.constellation button {
+    background:#ffffff0d;
+    color:white;
+    border:1px solid #ffffff30;
+    border-radius:50%;
+    width:105px;
+    height:105px;
+    cursor:pointer;
+    font-size:28px;
+    box-shadow:0 0 20px #dbaaff20;
+    transition:.4s;
+}
+
+.constellation button:hover {
+    transform:scale(1.15);
+    box-shadow:0 0 30px #ffaadf80;
+}
+
+#starMessage {
+    min-height:80px;
+    color:#ffd3e8;
+    font-size:17px;
+    margin:20px auto;
+}
+
+/* JARDÍN DE PROMESAS */
+
+.garden {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:18px;
+    width:min(100%,850px);
+    margin:28px auto;
+}
+
+.flower-card {
+    min-height:185px;
+    padding:24px 18px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    border:1px solid #ffffff25;
+    border-radius:24px;
+    color:#fff5fc;
+    background:linear-gradient(145deg,#ffffff18,#ffffff08);
+    box-shadow:0 12px 32px #0003;
+    cursor:pointer;
+    transition:.35s;
+    font-family:inherit;
+}
+
+.flower-card span {
+    font-size:48px;
+    filter:drop-shadow(0 0 12px #ffacd155);
+    transition:.35s;
+}
+
+.flower-card strong {
+    color:#ffd0e5;
+    font-size:16px;
+}
+
+.flower-card small {
+    color:#dfd0ed;
+    font-size:12px;
+}
+
+.flower-card:hover {
+    transform:translateY(-7px);
+    border-color:#ffafd2aa;
+    background:linear-gradient(145deg,#e77da533,#ffffff12);
+}
+
+.flower-card:hover span {
+    transform:scale(1.15) rotate(-8deg);
+}
+
+/* RAZONES */
+
+.reasons {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+    max-width:750px;
+    width:100%;
+    margin:25px auto;
+}
+
+.reason {
+    min-height:140px;
+    padding:20px;
+    border:1px solid #ffffff20;
+    background:#ffffff12;
+    border-radius:20px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.reason:hover {
+    background:#e77da52b;
+    transform:translateY(-5px);
+}
+
+.reason span { font-size:35px; }
+
+/* JUEGO */
+
+.answer {
+    width:100%;
+    display:block;
+    background:#ffffff12;
+    border:1px solid #ffffff30;
+    color:white;
+    padding:17px;
+    border-radius:15px;
+    margin:10px 0;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.answer:hover {
+    background:#d86c9b55;
+    transform:translateX(5px);
+}
+
+#quizResult {
+    min-height:65px;
+    color:#ffc0dc;
+    margin:15px;
+}
+
+/* CARTA PERSONALIZADA: DISEÑO CORREGIDO */
+
+.letter {
+    background:#fff6fb;
+    color:#70425b;
+    width:min(100%,680px);
+    max-width:100%;
+    padding:clamp(22px,5vw,42px);
+    border-radius:12px;
+    box-shadow:0 15px 55px #0005;
+    line-height:1.85;
+    text-align:left;
+    overflow:hidden;
+    overflow-wrap:break-word;
+    word-wrap:break-word;
+}
+
+.letter p {
+    color:#70425b;
+    width:100%;
+    max-width:none;
+    margin:0 0 18px;
+    line-height:1.85;
+    font-size:15px;
+    text-align:left;
+    white-space:pre-wrap;
+    overflow-wrap:break-word;
+    word-break:normal;
+}
+
+.letter .letter-signature {
+    margin:24px 0 0;
+    text-align:right;
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:clamp(22px,4vw,30px);
+    color:#bc5282;
+}
+
+.letter h3 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(25px,5vw,35px);
+    line-height:1.3;
+    color:#bd5787;
+    margin:0 0 22px;
+    overflow-wrap:break-word;
+}
+
+/* SOBRE EN CELULARES */
+
+@media(max-width:600px) {
+    .envelope {
+        width:220px;
+        height:150px;
+        margin:95px auto 125px;
+    }
+
+    .envelope:before {
+        border-left-width:110px;
+        border-right-width:110px;
+        border-top-width:92px;
+    }
+
+    .envelope:after {
+        top:59px;
+    }
+
+    .letter-preview {
+        min-height:118px;
+        font-size:19px;
+    }
+
+    .envelope.open .letter-preview {
+        transform:translateY(-130px);
+    }
+}
+
+/* CONTADOR */
+
+.big-number {
+    font-size:clamp(55px,10vw,85px);
+    color:#ffacd1;
+    font-weight:700;
+    text-shadow:0 0 30px #ff8fc0;
+}
+
+/* REGALO */
+
+.gift {
+    font-size:110px;
+    cursor:pointer;
+    transition:.5s;
+    filter:drop-shadow(0 0 25px #e77da555);
+}
+
+.gift:hover { transform:scale(1.2) rotate(10deg); }
+
+.hidden { display:none !important; }
+
+/* FINAL */
+
+.final-heart {
+    font-size:110px;
+    animation:heartbeat 1.2s infinite;
+}
+
+#finalMessage {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(35px,7vw,60px);
+    color:#ffafd2;
+    margin:20px;
+}
+
+#confetti {
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:50;
+    overflow:hidden;
+}
+
+@media(max-width:600px) {
+    .card { padding:23px 18px; }
+    .constellation button { width:85px;height:85px;font-size:23px; }
+    .letter { padding:25px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="universe">
+    <div class="nebula n1"></div>
+    <div class="nebula n2"></div>
+    <div class="nebula n3"></div>
+    <div id="stars"></div>
+</div>
+
+<div id="progress"></div>
+<div id="chapter">Nuestro universo · 1/10</div>
+
+<button id="music" onclick="toggleMusic()">♫ Reproducir instrumental</button>
+
+<audio id="loveMusic" src="gracias-instrumental.mp3" preload="none" loop></audio>
+
+<div id="confetti"></div>
+
+<!-- 1. PORTADA -->
+<section class="screen active" id="s1">
+
+    <div class="eyebrow">Una historia escrita por el destino</div>
+
+    <div class="heart">💗</div>
+
+    <p>Hay millones de estrellas en el universo...</p>
+
+    <h1>Pero yo encontré la mía</h1>
+
+    <h2>Isabela</h2>
+
+    <p>
+        Esta pequeña galaxia está dedicada a ti.
+        A nosotros. A todo lo que fuimos,
+        todo lo que somos y todo lo que nos espera.
+    </p>
+
+    <p class="script">Johan David & Isabela</p>
+
+    <button class="btn" onclick="go(2)">
+        Entrar a nuestro universo ✨
+    </button>
+
+    <p class="eyebrow">Una experiencia hecha con amor ❤️</p>
+
+</section>
+
+<!-- 2. SOBRE -->
+<section class="screen" id="s2">
+
+    <div class="eyebrow">Antes de viajar por nuestros recuerdos</div>
+
+    <h2>Una carta para mi princesa</h2>
+
+    <p>
+        He preparado unas palabras que vienen
+        directamente de mi corazón.
+    </p>
+
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+        <div class="letter-preview">Para mi Isabela hermosa...</div>
+    </div>
+
+    <p id="envelopeText">Toca el sobre para descubrir tu primera sorpresa 💌</p>
+
+    <div id="envelopeNext" class="hidden">
+        <p class="script">Eres mi casualidad favorita y mi destino más bonito.</p>
+        <button class="btn" onclick="go(3)">Descubrir nuestra historia ❤️</button>
+    </div>
+
+    <button class="back" onclick="go(1)">← Regresar</button>
+</section>
+
+<!-- 3. EL DESTINO -->
+<section class="screen" id="s3">
+
+    <div class="eyebrow">Capítulo I · El destino</div>
+
+    <div class="heart">🌌</div>
+
+    <h2>Cuando nuestros caminos se cruzaron</h2>
+
+    <div class="card">
+        <h3>Mi querida Isabela...</h3>
+
+        <p>
+            Desde el primer día que te conocí, estaba cegado
+            y nunca supe que mi vida entera estaba frente a mí
+            todo este tiempo.
+        </p>
+
+        <p>
+            Eras una niña inocente y, aunque en aquel momento
+            no lo sabía, la vida ya estaba guardando algo
+            muy especial para nosotros.
+        </p>
+
+        <p>
+            Pasaron los años y Dios volvió a juntarnos,
+            volvió a hacer coincidir nuestras vidas.
+        </p>
+
+        <p class="script">
+            Y esta vez mi corazón sí supo reconocerte.
+        </p>
+    </div>
+
+    <button class="btn" onclick="go(4)">Descubrir qué pasó después ✨</button>
+    <button class="back" onclick="go(2)">← Regresar</button>
+</section>
+
+<!-- 4. EL MENSAJE -->
+<section class="screen" id="s4">
+
+    <div class="eyebrow">Capítulo II · Una segunda oportunidad</div>
+
+    <div class="heart">💌</div>
+
+    <h2>Un mensaje que lo cambió todo</h2>
+
+    <div class="card">
+        <p>
+            Un día común, sin imaginar lo que estaba por pasar,
+            llegó un mensaje...
+        </p>
+
+        <p class="script">Y sí... eras tú.</p>
+
+        <p>
+            La persona que algún día se convertiría
+            en el amor de mi vida.
+        </p>
+
+        <p>
+            Algo cambió dentro de mí.
+            Te volviste lo más importante de mi vida,
+            lo más hermoso y lo más bello.
+        </p>
+
+        <p>
+            Me encanta saber que siempre estuviste ahí,
+            que nunca te fuiste y que la vida
+            nos dio la oportunidad de encontrarnos nuevamente.
+        </p>
+    </div>
+
+    <button class="btn" onclick="go(5)">Ver las estrellas de nuestro amor 🌟</button>
+    <button class="back" onclick="go(3)">← Regresar</button>
+</section>
+
+<!-- 5. CONSTELACIÓN -->
+<section class="screen" id="s5">
+
+    <div class="eyebrow">Capítulo III · Nuestro pequeño universo</div>
+
+    <h2>Seis estrellas, seis sentimientos</h2>
+
+    <p>
+        He escondido pequeños mensajes en esta galaxia.
+        Toca cada estrella para descubrirlos.
+    </p>
+
+    <div class="constellation">
+
+        <button onclick="star(0)">⭐</button>
+        <button onclick="star(1)">✨</button>
+        <button onclick="star(2)">🌟</button>
+        <button onclick="star(3)">💫</button>
+        <button onclick="star(4)">⭐</button>
+        <button onclick="star(5)">🌙</button>
+
+    </div>
+
+    <div class="card" id="starMessage">
+        Aquí hay seis secretos que quiero contarte...
+    </div>
+
+    <p id="starCounter">Estrellas descubiertas: 0 de 6</p>
+
+    <button class="btn" id="starNext" disabled onclick="go(6)">
+        Continuar nuestro viaje ❤️
+    </button>
+
+    <button class="back" onclick="go(4)">← Regresar</button>
+</section>
+
+<!-- 6. JARDÍN DE PROMESAS -->
+<section class="screen" id="s6">
+
+    <div class="eyebrow">Capítulo IV · Un jardín para nosotros</div>
+
+    <h2>Un amor que quiero cuidar</h2>
+
+    <p>
+        No necesito fotografías para guardar lo que siento por ti.
+        Hay recuerdos que viven en el corazón y promesas que quiero cumplir a tu lado.
+        Toca cada flor para descubrir una.
+    </p>
+
+    <div class="garden">
+
+        <button class="flower-card" onclick="promiseMessage('🌷 Quiero cuidar nuestro amor con paciencia, detalles y cariño, incluso en los días difíciles.')">
+            <span>🌷</span>
+            <strong>Quiero cuidarte</strong>
+            <small>Una promesa para cada día</small>
+        </button>
+
+        <button class="flower-card" onclick="promiseMessage('🌻 Prometo celebrar tus logros como si fueran míos y recordarte lo orgulloso que estoy de ti.')">
+            <span>🌻</span>
+            <strong>Celebrar tus sueños</strong>
+            <small>Siempre estaré de tu lado</small>
+        </button>
+
+        <button class="flower-card" onclick="promiseMessage('🌹 Quiero que nunca te falten mis abrazos, mi apoyo y un lugar seguro donde puedas ser tú misma.')">
+            <span>🌹</span>
+            <strong>Ser tu refugio</strong>
+            <small>Un lugar donde descansar</small>
+        </button>
+
+        <button class="flower-card" onclick="promiseMessage('🌸 Quiero llenar nuestra historia de momentos sencillos, risas, aventuras y recuerdos que construyamos juntos.')">
+            <span>🌸</span>
+            <strong>Crear recuerdos</strong>
+            <small>Muchos capítulos por vivir</small>
+        </button>
+
+    </div>
+
+    <div class="card" id="promiseText">
+        Cada flor guarda una promesa que quiero cumplir contigo. 💗
+    </div>
+
+    <button class="btn" onclick="go(7)">Hay algo que quiero que sepas 💝</button>
+    <button class="back" onclick="go(5)">← Regresar</button>
+</section>
+
+<!-- 7. RAZONES -->
+<section class="screen" id="s7">
+
+    <div class="eyebrow">Capítulo V · Mil razones</div>
+
+    <h2>¿Por qué te amo, Isabela?</h2>
+
+    <p>
+        Toca cada corazón. Cada uno guarda
+        una razón por la que eres tan especial.
+    </p>
+
+    <div class="reasons">
+
+        <div class="reason" onclick="reason(this,'Porque alegras mis momentos incluso en los días difíciles. ❤️')">
+            <span>💗</span><p>Mi alegría</p>
+        </div>
+
+        <div class="reason" onclick="reason(this,'Porque tu sonrisa tiene algo que no encuentro en ningún otro lugar. 🥹')">
+            <span>🌸</span><p>Tu sonrisa</p>
+        </div>
+
+        <div class="reason" onclick="reason(this,'Porque me encanta la persona que eres y la mujer en la que te estás convirtiendo. 🌷')">
+            <span>🦋</span><p>Tu esencia</p>
+        </div>
+
+        <div class="reason" onclick="reason(this,'Porque siempre quiero ser ese refugio de amor en el que puedas descansar. 🫂')">
+            <span>🏡</span><p>Tu confianza</p>
+        </div>
+
+        <div class="reason" onclick="reason(this,'Porque estoy orgulloso de ti y de todo lo que has logrado. Nunca dudes de eso. ✨')">
+            <span>🌟</span><p>Tus logros</p>
+        </div>
+
+        <div class="reason" onclick="reason(this,'Porque si pudiera volver a empezar, volvería a buscarte a ti. 💍')">
+            <span>❤️</span><p>Porque eres tú</p>
+        </div>
+
+    </div>
+
+    <div class="card" id="reasonText">
+        Mi amor por ti no cabe en seis razones...
+    </div>
+
+    <button class="btn" onclick="go(8)">Quiero mostrarte algo más 🎁</button>
+    <button class="back" onclick="go(6)">← Regresar</button>
+</section>
+
+<!-- 8. EL REGALO -->
+<section class="screen" id="s8">
+
+    <div class="eyebrow">Capítulo VI · Un regalo especial</div>
+
+    <h2>Una sorpresa para mi princesa</h2>
+
+    <p>
+        No es un regalo que puedas guardar en una caja,
+        es una promesa que quiero construir contigo.
+    </p>
+
+    <div class="gift" id="gift" onclick="openGift()">🎁</div>
+
+    <p id="giftText">Toca el regalo para descubrirlo...</p>
+
+    <div id="giftContent" class="hidden">
+
+        <div class="card">
+            <div class="heart">💍</div>
+
+            <h3>Quiero construir una vida contigo</h3>
+
+            <p>
+                Buscaste en mí un refugio de amor
+                y yo busco en ti exactamente lo mismo.
+            </p>
+
+            <p>
+                Quiero darte lo más lindo y hermoso que pueda.
+                Porque por encima de mí, quiero verte feliz a mi lado.
+            </p>
+
+            <p>
+                Quiero apoyarte, celebrar tus victorias,
+                acompañarte en tus sueños y recordarte
+                siempre lo maravillosa que eres.
+            </p>
+
+            <p class="script">Llegó nuestro momento de hacer nuestras vidas juntos.</p>
+        </div>
+
+        <button class="btn" onclick="go(9)">Leer algo que llevo en mi corazón 💌</button>
+    </div>
+
+    <button class="back" onclick="go(7)">← Regresar</button>
+</section>
+
+<!-- 9. CARTA -->
+<section class="screen" id="s9">
+
+    <div class="eyebrow">Capítulo VII · De Johan David para Isabela</div>
+
+    <h2>Mi carta para ti</h2>
+
+    <p>Estas palabras son solamente para ti, mi amor.</p>
+
+    <div class="letter">
+        <h3>Mi princesa Isabela: ❤️</h3>
+
+        <p id="letterText"></p>
+
+        <p class="letter-signature">
+            Con todo mi amor,<br>
+            Johan David.
+        </p>
+    </div>
+
+    <button class="btn" onclick="typeLetter()">Volver a leer mi carta</button>
+
+    <button class="btn" onclick="go(10)">Una última sorpresa, mi amor... 🌌</button>
+
+    <button class="back" onclick="go(8)">← Regresar</button>
+</section>
+
+<!-- 10. FINAL -->
+<section class="screen" id="s10">
+
+    <div class="eyebrow">Nuestro último capítulo... por ahora</div>
+
+    <div class="final-heart">❤️</div>
+
+    <h1>Isabela</h1>
+
+    <h2>Mi estrella favorita</h2>
+
+    <div class="card">
+
+        <p>
+            Gracias por llegar a mi vida,
+            por volver a coincidir conmigo
+            y por hacerme sentir un amor tan bonito.
+        </p>
+
+        <p>
+            Nunca olvides que siempre estaré orgulloso de ti,
+            de tu esfuerzo, de tus logros y de todo lo que eres.
+        </p>
+
+        <p class="script">
+            No quiero solamente compartir momentos contigo.
+            Quiero compartir mi vida.
+        </p>
+
+        <br>
+
+        <h3>Y ahora quiero preguntarte algo...</h3>
+
+        <p>
+            Si Dios nos volviera a cruzar en cualquier vida,
+            en cualquier lugar y en cualquier tiempo...
+        </p>
+
+        <h2>¿Volverías a elegirme?</h2>
+
+        <button class="btn" onclick="finalAnswer()">Una y mil veces, Johan ❤️</button>
+
+        <button class="btn secondary" onclick="finalAnswer()">Siempre te elegiría 🥹</button>
+
+        <div id="finalMessage" class="hidden">
+            <div class="heart">💗</div>
+            Gracias por elegirme, mi princesa.
+            <br>
+            ¡Que nuestro universo nunca deje de brillar!
+        </div>
+
+        <p id="finalText" class="hidden">
+            Te amo muchísimo, Isabela.
+            <br>
+            Hoy, mañana y en todos nuestros futuros.
+            <br><br>
+            <span class="script">Johan David & Isabela</span>
+        </p>
+
+    </div>
+
+    <button class="btn secondary" onclick="restart()">Volver a vivir nuestra historia ↻</button>
+
+</section>
+
+<script>
+
+/* CREAR ESTRELLAS */
+
+const starField=document.getElementById("stars");
+
+for(let i=0;i<160;i++) {
+    const star=document.createElement("div");
+    star.className="star";
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+    star.style.animationDelay=Math.random()*4+"s";
+    star.style.opacity=Math.random();
+    starField.appendChild(star);
+}
+
+/* NAVEGACIÓN */
+
+function go(number) {
+
+    document.querySelectorAll(".screen").forEach(s=>{
+        s.classList.remove("active");
+    });
+
+    document.getElementById("s"+number).classList.add("active");
+
+    document.getElementById("chapter").innerText=
+        "Nuestro universo · "+number+"/10";
+
+    document.getElementById("progress").style.width=
+        ((number-1)/9*100)+"%";
+
+    window.scrollTo({top:0,behavior:"smooth"});
+
+    if(number===9 && !letterDone) {
+        typeLetter();
+    }
+
+    if(number===10) {
+        createHearts(15);
+    }
+}
+
+/* SOBRE */
+
+function openEnvelope() {
+
+    const envelope=document.getElementById("envelope");
+
+    if(envelope.classList.contains("open")) return;
+
+    envelope.classList.add("open");
+
+    document.getElementById("envelopeText").innerText=
+        "Una pequeña carta para la dueña de mi corazón...";
+
+    setTimeout(()=>{
+        document.getElementById("envelopeNext").classList.remove("hidden");
+        createHearts(12);
+    },900);
+}
+
+/* CONSTELACIÓN */
+
+const messages=[
+    "Eres una de las cosas más bonitas que Dios puso en mi camino. ❤️",
+    "Me encanta saber que nuestros caminos volvieron a encontrarse. 🌸",
+    "Estoy orgulloso de cada paso que das y de cada sueño que persigues. ✨",
+    "Quiero ser tu refugio, tu apoyo y tu compañero de vida. 🫂",
+    "No sabes lo feliz que me hace imaginar nuestro futuro juntos. 💍",
+    "Si el universo tiene millones de estrellas, tú siempre serás mi favorita. 🌟"
+];
+
+let discovered=0;
+let usedStars=[];
+
+function star(index) {
+
+    if(usedStars.includes(index)) return;
+
+    usedStars.push(index);
+    discovered++;
+
+    document.getElementById("starMessage").innerText=messages[index];
+
+    document.getElementById("starCounter").innerText=
+        "Estrellas descubiertas: "+discovered+" de 6";
+
+    if(discovered===6) {
+        document.getElementById("starNext").disabled=false;
+        document.getElementById("starNext").innerText=
+            "¡Descubriste todas las estrellas! Continuar ❤️";
+        createHearts(15);
+    }
+}
+
+/* JARDÍN DE PROMESAS */
+
+function promiseMessage(message) {
+    document.getElementById("promiseText").innerText=message;
+    createHearts(5);
+}
+
+/* RAZONES */
+
+function reason(element,message) {
+    document.getElementById("reasonText").innerText=message;
+    element.style.background="#e77da555";
+    element.style.borderColor="#ffafd2";
+    createHearts(5);
+}
+
+/* REGALO */
+
+function openGift() {
+
+    document.getElementById("gift").innerText="💝";
+    document.getElementById("giftText").innerText=
+        "¡Has encontrado el regalo más especial!";
+
+    document.getElementById("giftContent").classList.remove("hidden");
+
+    createHearts(30);
+}
+
+/* CARTA PERSONALIZADA */
+
+const letterMessage =
+"Desde el primer día que te conocí, estaba cegado y nunca supe que mi vida entera estaba al frente mío todo este tiempo. Eras una niña inocente y nunca imaginé que algún día llegarías a ser el amor de mi vida.\n\n" +
+"Pasaron los años y Dios volvió a juntarnos, volvió a hacer coincidir nuestras vidas. Un día común llegó un mensaje y sí, eras tú. Desde ese momento algo cambió dentro de mí. Te volviste lo más importante, lo más hermoso y lo más bello de mi vida.\n\n" +
+"Gracias por alegrar mis momentos y por hacer renacer algo tan bonito dentro de mí. Nunca olvides que siempre estaré orgulloso de ti, de todo lo que has logrado y de todo lo que todavía vas a conseguir.\n\n" +
+"Buscaste en mí un refugio de amor y yo también encuentro en ti mi refugio. Quiero darte lo más lindo que pueda, apoyarte, cuidarte y verte feliz a mi lado. Llegó nuestro momento de construir nuestras vidas juntos.\n\n" +
+"Gracias por todo, mi princesa. Nunca olvides cuánto te amo y lo especial que eres para mí. Si volviera a comenzar, volvería a buscarte, volvería a encontrarte y volvería a enamorarme de ti. Porque mi lugar favorito no es un sitio del mundo: es donde estés tú. ❤️";
+
+let letterDone=false;
+let letterTimer;
+
+function typeLetter() {
+
+    clearInterval(letterTimer);
+
+    letterDone=true;
+
+    const field=document.getElementById("letterText");
+    field.innerText="";
+
+    let i=0;
+
+    letterTimer=setInterval(()=>{
+
+        field.innerText+=letterMessage.charAt(i);
+        i++;
+
+        if(i>=letterMessage.length) {
+            clearInterval(letterTimer);
+        }
+
+    },24);
+}
+
+/* RESPUESTA FINAL */
+
+function finalAnswer() {
+
+    document.getElementById("finalMessage").classList.remove("hidden");
+    document.getElementById("finalText").classList.remove("hidden");
+
+    createHearts(100);
+    createConfetti(100);
+}
+
+/* CORAZONES */
+
+function createHearts(amount=10) {
+
+    const symbols=["❤️","💕","💗","💖","💘","✨","🌸"];
+
+    for(let i=0;i<amount;i++) {
+
+        const heart=document.createElement("div");
+
+        heart.className="floating";
+        heart.innerText=symbols[Math.floor(Math.random()*symbols.length)];
+
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(15+Math.random()*30)+"px";
+        heart.style.animationDuration=(3+Math.random()*4)+"s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>heart.remove(),7500);
+    }
+}
+
+/* CONFETI */
+
+function createConfetti(amount) {
+
+    const area=document.getElementById("confetti");
+
+    for(let i=0;i<amount;i++) {
+
+        const piece=document.createElement("div");
+
+        piece.innerText=["💗","❤️","✨","🌸","💕"][Math.floor(Math.random()*5)];
+
+        piece.style.position="absolute";
+        piece.style.left=Math.random()*100+"%";
+        piece.style.top="-30px";
+        piece.style.fontSize=(15+Math.random()*25)+"px";
+        piece.style.transition="transform 4s linear,opacity 4s";
+
+        area.appendChild(piece);
+
+        setTimeout(()=>{
+            piece.style.transform="translateY(110vh) rotate(500deg)";
+            piece.style.opacity="0";
+        },50);
+
+        setTimeout(()=>piece.remove(),4200);
+    }
+}
+
+/* MÚSICA INSTRUMENTAL */
+
+const loveMusic=document.getElementById("loveMusic");
+let musicPlaying=false;
+
+async function toggleMusic() {
+    const button=document.getElementById("music");
+
+    if(musicPlaying) {
+        loveMusic.pause();
+        musicPlaying=false;
+        button.innerText="♫ Reproducir instrumental";
+        return;
+    }
+
+    try {
+        await loveMusic.play();
+        musicPlaying=true;
+        button.innerText="♫ Pausar instrumental";
+    } catch(error) {
+        musicPlaying=false;
+        button.innerText="♫ No se pudo reproducir";
+        alert("Coloca el archivo 'gracias-instrumental.mp3' en la misma carpeta que index.html y vuelve a intentarlo.");
+    }
+}
+
+loveMusic.addEventListener("ended",()=>{
+    musicPlaying=false;
+    document.getElementById("music").innerText="♫ Reproducir instrumental";
+});
+
+/* LLUVIA SUAVE */
+
+setInterval(()=>{
+    if(Math.random()>.5) createHearts(1);
+},1300);
+
+/* REINICIAR */
+
+function restart() {
+    location.reload();
+}
+
+</script>
+
+<audio id="musica" loop>
+  <source src="Music/cancion.mp4" type="video/mp4">
+</audio>
+
+<script>
+  document.addEventListener('click', function() {
+    document.getElementById('musica').play();
+  }, { once: true });
+</script>
+
+</body>
+
+</html>
+
+
+
+
